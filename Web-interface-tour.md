@@ -2,7 +2,7 @@
 
 The web interface is at `https://<server>:8443` when `MAILRISE_WEB=1` is set. Every page is listed in the bar at the top.
 
-Two things are true on every page:
+Every page also has the **Auto / Light / Dark** theme switch at the top right (see [Light and dark mode](#light-and-dark-mode)). Two things are true on every page:
 
 - **Every save is checked first.** Mailrise runs the new configuration through its own loader and through Apprise. If anything is wrong, you see why and nothing is saved, so a typo can't take Mailrise down.
 - **Changes apply straight away.** Mailrise watches its config file and reloads it. A few listener settings need a restart, and the page tells you when (see [what needs a restart](Configuration-reference#what-needs-a-restart)).
@@ -89,6 +89,12 @@ The whole config file in a text editor. **Check** validates it without saving. S
 ![Backups](images/backups.png)
 
 A copy of the previous file is kept every time the configuration is saved (the last 20, change with `MAILRISE_WEB_BACKUPS`). Click one to view it and **Restore** to go back to it.
+
+## Light and dark mode
+
+The **Auto / Light / Dark** switch at the top right of every page, including the sign-in page, sets the color theme. **Auto** (the default) follows your device's light or dark setting. Your choice is remembered in that browser with a cookie (`mailrise_theme`), so each browser or device can have its own.
+
+![Dark mode](images/overview-dark.png)
 
 ## Your account
 
