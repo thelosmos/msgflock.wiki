@@ -24,6 +24,8 @@ configs:                      # the recipients
       match:
         from: "*@frontdoor.lan"
         subject: ["*motion*", "*person*"]
+        input: smtp           # smtp, api, or both as a list
+        login: camera         # an SMTP/API login or token name
 
   "cameras*":
     urls:
@@ -57,7 +59,7 @@ http:                         # Apprise API input
     basic:
       homeassistant: another-password
     tokens:
-      - 3c1f0e9a8b7d...
+      homeassistant: 3c1f0e9a8b7d...   # name: token
 
 # import_code: /config/custom.py
 ```
@@ -72,7 +74,9 @@ http:                         # Apprise API input
 | `configs.<name>.mailrise.body_template` | text | Notification body. Default `$body`. |
 | `configs.<name>.mailrise.body_format` | `text`, `html` or `markdown` | Format of the body. Default: taken from the email. Set it if you change `body_template`. |
 | `configs.<name>.mailrise.match.from` | text or list | Only handle emails whose sender address matches one of these patterns (case ignored, display name dropped). Otherwise Mailrise tries the next recipient whose address fits. |
-| `configs.<name>.mailrise.match.subject` | text or list | Like `match.from`, for the subject. With both set, both must match. |
+| `configs.<name>.mailrise.match.subject` | text or list | Like `match.from`, for the subject. |
+| `configs.<name>.mailrise.match.input` | text or list | Only handle messages that arrive through these inputs: `smtp` (email) or `api` (the Apprise API). |
+| `configs.<name>.mailrise.match.login` | text or list | Only handle messages sent with one of these logins (patterns allowed): an `smtp.auth.basic` user, an `http.auth.basic` user, or an `http.auth.tokens` token name. Messages sent without a login never match. With several `match` conditions, a message must meet all of them. |
 
 Template variables: `$subject`, `$from`, `$body`, `$to`, `$config`, `$type`. See [Filters and templates](Filters-and-templates).
 
@@ -101,7 +105,7 @@ The input is on when an `http:` section exists (unless `enabled: false`).
 | `http.tls.certfile` | path | | With `keyfile`, serve HTTPS. |
 | `http.tls.keyfile` | path | | Private key for `certfile`. |
 | `http.auth.basic` | mapping | | `user: password` pairs for HTTP basic auth. |
-| `http.auth.tokens` | list | | Tokens accepted as `Authorization: Bearer <token>`. With no logins and no tokens, the API is open. |
+| `http.auth.tokens` | mapping or list | | Tokens accepted as `Authorization: Bearer <token>`, written as `name: token`. The name is what `match.login` and the log use. A plain list also works; its tokens are named `token1`, `token2` and so on. With no logins and no tokens, the API is open. |
 
 See [Apprise API input](Apprise-API-input) for the request format.
 
@@ -132,7 +136,7 @@ Pass the variables to the container under `environment:`. If a variable is missi
 
 Mailrise checks its config file every 2 seconds and reloads it when it changes (also on `SIGHUP`). If the new file is invalid, it logs the error and keeps the previous configuration.
 
-Applied without a restart: recipients, URLs, filters, templates, SMTP logins (while authentication stays on), Apprise API logins and tokens.
+Applied without a restart: recipients, URLs, filters (conditions), templates, SMTP logins (while authentication stays on), Apprise API logins and tokens.
 
 Need a restart: SMTP listen address and port, TLS mode and files, `smtp.hostname`, `import_code`, turning SMTP authentication on or off, and turning the SMTP or Apprise API input on or off or changing its address, port or certificate. The web interface tells you when a save needs one.
 

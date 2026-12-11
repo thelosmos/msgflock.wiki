@@ -36,6 +36,8 @@ By default anyone who can reach port 8025 can send notifications. On a trusted h
 2. **Restart Mailrise** (`docker compose restart mailrise`). Turning authentication on or off needs a restart; changing logins later doesn't.
 3. On each device, turn on authentication and enter the login.
 
+Give each device its own login: recipients can then route by login (**Login is** under a recipient's conditions, see [Filters and templates](Filters-and-templates)).
+
 Without TLS, the password travels unencrypted across your network. Mailrise supports the `PLAIN` and `LOGIN` methods, which nearly every device uses.
 
 In YAML:

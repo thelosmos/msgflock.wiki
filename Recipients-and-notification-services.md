@@ -16,7 +16,7 @@ Rules to remember:
 
 - **No dots in the name part.** Dots are reserved for notification types (below). `my.alerts` is not allowed.
 - **A wildcard alone keeps the default domain.** `"*"` means `*@mailrise.xyz`, not "everything". For everything, use `"*@*"`.
-- **First match wins.** Mailrise checks recipients from top to bottom and uses the first one whose address fits (and whose [filters](Filters-and-templates) match). Put specific addresses above wildcards.
+- **First match wins.** Mailrise checks recipients from top to bottom and uses the first one whose address fits (and whose [conditions](Filters-and-templates) match). Put specific addresses above wildcards. The tester at the bottom of the **Recipients** page shows which one a message would reach.
 - **Quote wildcards** when writing YAML by hand: `"cameras*":`. The web interface does this for you.
 - `mailrise.xyz` is only a label. Mailrise never contacts it and no real mail is involved.
 

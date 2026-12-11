@@ -85,6 +85,10 @@ Each request is treated exactly like an email to `<recipient>@mailrise.xyz`:
 
 Only recipients you configured can be reached. Unlike a real Apprise API server, Mailrise doesn't accept Apprise URLs inside requests, so nobody can use it to send to arbitrary services.
 
+## Logins and named tokens
+
+Each API login has a user name, and each token has a **name** (for example `homeassistant`, `backup-script`). Mailrise logs which login or token sent a request, and recipients can use it as a condition: tick only **Apprise API** under **Arrives through** and put the name under **Login is** to give one app's messages a destination of their own. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
+
 ## Tags
 
 Give URLs a tag on the recipient page (the **Tags** column), then send with `"tag": "phone"` to notify only those URLs. Without a tag, every URL of the recipient is notified.
@@ -108,7 +112,7 @@ http:
     basic:
       homeassistant: a-long-random-password
     tokens:
-      - 3c1f0e9a...
+      backup-script: 3c1f0e9a...   # name: token
 
 # Optional: only use the HTTP input
 smtp:

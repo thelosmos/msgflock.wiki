@@ -1,13 +1,24 @@
 # Filters and templates
 
-**Filters** decide *which* recipient handles an email. **Templates** decide *what* the notification says.
+**Filters** (conditions) decide *which* recipient handles a message. **Templates** decide *what* the notification says.
 
-## Filters: route by sender and subject
+## Filters: route by sender, subject, input or login
 
-Normally an address maps to one recipient. Filters let one address go different places depending on **who sent** the email or **what the subject says**. Typical use: all cameras send to `cameras@mailrise.xyz`, but the front door camera's motion alerts should go to your phone while everything else goes to a quiet Discord channel.
+Normally an address maps to one recipient. Filters let one address go different places depending on:
 
-In the web interface, open a recipient and fill in **Only for some emails**:
+- **who sent** the email (sender address),
+- **what the subject says**,
+- **how it arrived**: by email (SMTP) or through the [Apprise API](Apprise-API-input),
+- **which login or API token** was used to send it.
 
+Typical uses: all cameras send to `cameras@mailrise.xyz`, but the front door camera's motion alerts go to your phone while everything else goes to a quiet Discord channel. Or Home Assistant and your NAS both send to `alerts@`, and you want Home Assistant's messages (sent with its own token) somewhere else.
+
+In the web interface, open a recipient and fill in **Only for some messages**:
+
+![Recipient conditions](images/recipient-conditions.png)
+
+- **Arrives through**: untick **SMTP (email)** or **Apprise API** to accept messages from only one input. Both ticked (the default) means no condition.
+- **Login is any of**: one per line. An [SMTP login](Send-email-to-Mailrise#require-a-login), an Apprise API login, or an API **token name** (see [Apprise API input](Apprise-API-input#logins-and-named-tokens)). The page lists the names you have. Messages sent **without** a login never match a login condition.
 - **Sender address is any of**: one pattern per line, for example `*@frontdoor.lan`.
 - **Subject is any of**: one pattern per line, for example `*motion*`.
 
@@ -16,12 +27,13 @@ How matching works:
 - `*` matches anything and `?` one character. `*motion*` means "contains motion".
 - Case is ignored. `*Motion*` and `*motion*` are the same.
 - The sender is matched on the bare address: `Front Door <cam@frontdoor.lan>` is checked as `cam@frontdoor.lan`.
+- Logins can use patterns too, for example `cam-*`.
 - A list matches if **any** line matches.
-- When both sender and subject are set, an email must match **both**.
+- When several conditions are set, a message must meet **all** of them.
 
-### What happens when an email doesn't match
+### What happens when a message doesn't match
 
-Mailrise moves on to the **next recipient in the list whose address also fits**. If none is left, that email isn't forwarded (and the log says `No configuration for … matches this sender and subject`).
+Mailrise moves on to the **next recipient in the list whose address also fits**. If none is left, that message isn't forwarded (the log says `No configuration for … matches this message`, and an Apprise API request gets a 404).
 
 Because every recipient's address must be unique, the fallback uses a wildcard. The pattern looks like this:
 
@@ -52,6 +64,39 @@ configs:
 ```
 
 Requests through the [Apprise API input](Apprise-API-input) are filtered the same way: the title counts as the subject, and the sender is always `apprise-api@mailrise.xyz`.
+
+### Example: one address, different services per sender app
+
+Home Assistant sends with the API token named `homeassistant`; everything else (cron jobs, the NAS) emails `alerts@`. Home Assistant's messages go to ntfy, the rest to Discord:
+
+| Order | Address | Conditions | Service |
+|---|---|---|---|
+| 1 | `alerts` | arrives through Apprise API, login `homeassistant` | ntfy |
+| 2 | `alerts*` | none | Discord |
+
+```yaml
+configs:
+  alerts:
+    urls:
+      - ntfys://home-alerts-7f3k9q
+    mailrise:
+      match:
+        input: api
+        login: homeassistant
+  "alerts*":
+    urls:
+      - discord://WEBHOOK_ID/WEBHOOK_TOKEN
+http:
+  auth:
+    tokens:
+      homeassistant: 9f2c6b1e0d8a...
+```
+
+### Check your rules with the tester
+
+At the bottom of the **Recipients** page, **Which recipient gets a message?** tries a message against the saved configuration without sending anything. Fill in the address, the input, the login or token name, the sender and the subject, and click **Test**. It shows which recipient takes the message, and for each recipient it skipped, which condition didn't match.
+
+![Routing tester](images/route-tester.png)
 
 ## Templates: what the notification says
 

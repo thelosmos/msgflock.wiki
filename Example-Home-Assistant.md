@@ -50,6 +50,8 @@ automation:
 
 To send to a different Mailrise recipient, add another `notify` entry with a different name and recipient, e.g. `apprise://…:8000/family`.
 
+Because Home Assistant uses its own login, you can also keep one address and route HA's messages separately: on the Mailrise recipient, tick only **Apprise API** under **Arrives through** and put `homeassistant` under **Login is**. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
+
 ### Option B: the SMTP integration
 
 Home Assistant's [SMTP integration](https://www.home-assistant.io/integrations/smtp/) can email Mailrise directly, no Apprise API needed:

@@ -16,6 +16,7 @@ Work through these in order. The first one that fails tells you where to look.
 2. **Does Mailrise's email path work?** On the Overview page, **Send a test email through Mailrise**. If (1) worked and this doesn't, see [The test email fails](#the-test-email-fails).
 3. **Does the device reach Mailrise?** Send from the device and look for `Accepted email:` in the log. If there's no such line, see [The device can't connect](#the-device-cant-connect).
 4. **Is the address right?** If the log shows `Recipient is not configured`, see [Log messages](#log-messages).
+5. **Do your conditions send it somewhere else?** Use **Which recipient gets a message?** at the bottom of the **Recipients** page. It shows which recipient takes a message and which condition made the others skip it.
 
 ## The web interface
 
@@ -62,7 +63,7 @@ docker compose restart mailrise
 Mailrise accepts emails to addresses it doesn't know, so devices report success either way. Check the log:
 
 - `Recipient is not configured: x@mailrise.xyz`: the address doesn't match any recipient. Check spelling and the domain (`@mailrise.xyz` unless you configured another). A dot in the name part is only allowed for a type suffix such as `.failure`; `my.alerts@…` looks for a recipient called `my.alerts`, which can't exist.
-- `No configuration for x@mailrise.xyz matches this sender and subject`: the recipient exists but its [filters](Filters-and-templates) didn't match, and there's no fallback recipient.
+- `No configuration for x@mailrise.xyz matches this message (input …, login …, sender, subject)`: the recipient exists but its [conditions](Filters-and-templates) didn't match, and there's no fallback recipient. Try the message in the routing tester on the **Recipients** page. Remember that a login condition never matches a message sent without a login.
 - `Notification failed`: see the next section.
 
 ## No notification arrives
@@ -74,6 +75,10 @@ When Mailrise accepted the email but the service didn't deliver:
 - The container needs internet access to reach cloud services, and DNS that works inside Docker.
 - Services limit how often you can send (Discord, Telegram, Pushover). Bursts from cameras can be dropped.
 - For ntfy on the public server, check you subscribed to exactly the same topic name.
+
+## I get the same notification twice
+
+If one of a recipient's services fails, Mailrise answers the sending device with a temporary error (450) so the device tries again later. When it retries, the services that already worked get the message again. Fix or remove the failing service (the log names it) and the duplicates stop.
 
 ## The test email fails
 
@@ -105,7 +110,7 @@ Read the last lines of the log. Common causes:
 | `Accepted email: from ➤ to …` | An email arrived. |
 | `Accepted Apprise API request for x from IP` | An API request arrived. |
 | `Recipient is not configured: …` | No recipient matches the address. |
-| `No configuration for … matches this sender and subject` | Filters excluded the email and there's no fallback. |
+| `No configuration for … matches this message (…)` | Conditions excluded the message and there's no fallback. |
 | `Not a valid Mailrise address: …` | The recipient isn't a usable email address (for example, no `@`). |
 | `Failed to parse … message` | The email's structure couldn't be read; the device gets error 554. Please [open an issue](https://github.com/thelosmos/mailrise/issues) with the device model. |
 | `Notification failed: …` | A service rejected the notification; the device gets error 450 and may retry. |

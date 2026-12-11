@@ -54,7 +54,7 @@ Send motion at the front door to your phone, and everything else to a quiet Disc
 | 1 | `cameras` | sender `frontdoor@cameras.lan`, subject `*motion*` | ntfy (phone) |
 | 2 | `cameras*` | none | Discord |
 
-Every camera keeps sending to `cameras@mailrise.xyz`. You can also simply give each camera its own address, such as `frontdoor@mailrise.xyz` and `garage@mailrise.xyz`, with one recipient each.
+Every camera keeps sending to `cameras@mailrise.xyz`. If each camera signs in with its own [SMTP login](Send-email-to-Mailrise#require-a-login), you can use **Login is** instead of the sender address. You can also simply give each camera its own address, such as `frontdoor@mailrise.xyz` and `garage@mailrise.xyz`, with one recipient each.
 
 ```yaml
 configs:

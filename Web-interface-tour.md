@@ -20,7 +20,11 @@ Two things are true on every page:
 
 ![Recipients](images/recipients.png)
 
-The list of addresses Mailrise accepts. Order matters: Mailrise uses the **first** recipient whose address fits and whose filters match, so put specific entries above wildcards. Use the ↑ and ↓ buttons to reorder.
+The list of addresses Mailrise accepts, with any conditions shown under each address. Order matters: Mailrise uses the **first** recipient whose address fits and whose conditions match, so put specific entries above wildcards. Use the ↑ and ↓ buttons to reorder.
+
+Below the list, **Which recipient gets a message?** is a tester: enter an address, how it arrives (SMTP or Apprise API), the login or token name, the sender and the subject, and click **Test**. It shows which recipient would take the message and why the others were skipped. Nothing is sent.
+
+![Routing tester](images/route-tester.png)
 
 Click a recipient to edit it:
 
@@ -29,7 +33,7 @@ Click a recipient to edit it:
 | Section | What it does |
 |---|---|
 | **Address** | The name (`alerts` means `alerts@mailrise.xyz`), a full address on your own domain, or a wildcard pattern. No dots in the name part. |
-| **Only for some emails** | Optional sender and subject filters. See [Filters and templates](Filters-and-templates). |
+| **Only for some messages** | Optional conditions: which input it arrives through, which login or API token sent it, the sender and the subject. See [Filters and templates](Filters-and-templates). |
 | **Apprise URLs** | Where notifications go. **Add a service…** opens a guided form; **Edit** reopens a URL in that form; you can also paste a URL. **Tags** are optional labels that the [Apprise API](Apprise-API-input) can use to pick some URLs. |
 | **Notification content** | Title and body templates and the body format. See [Filters and templates](Filters-and-templates). |
 | **Extra Apprise settings (YAML)** | Any other Apprise YAML keys for this recipient. Most people never need this. |
@@ -68,7 +72,9 @@ These settings are read when Mailrise starts, so changing them needs a restart (
 ![Logins](images/logins.png)
 
 - **SMTP**: user names and passwords devices must use to send email. With at least one login, Mailrise requires authentication. Turning authentication on or off needs a restart; adding or changing logins does not.
-- **Apprise API**: user names and passwords for HTTP basic auth, and **bearer tokens** (click **Generate a token**). With neither, the API is open to anyone who can reach port 8000.
+- **Apprise API**: user names and passwords for HTTP basic auth, and named **bearer tokens** (enter a name such as `homeassistant` and click **Generate a token**). The name is how recipients refer to the token under **Login is**, and how the log names it. With no logins and no tokens, the API is open to anyone who can reach port 8000.
+
+Give each app its own login or token. Then you can route their messages separately and revoke one without touching the others.
 
 These passwords are stored as written in the config file, so use passwords made only for this, or `!env_var NAME`.
 

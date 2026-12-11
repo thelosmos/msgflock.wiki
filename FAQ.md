@@ -46,7 +46,10 @@ Send to `name.failure@mailrise.xyz` (or `.warning`, `.success`). Over the API, s
 Yes. Add several URLs to the recipient; each notification goes to all of them. You can also send one email to several recipient addresses.
 
 ### Can I send different devices' emails to different places without giving each its own address?
-Yes, with [filters](Filters-and-templates) on the sender or subject.
+Yes, with [filters](Filters-and-templates) on the sender, the subject, the input (email or Apprise API) or the login or API token used.
+
+### Why do I sometimes get a notification twice?
+When one of a recipient's services fails, Mailrise tells the sending device to retry, so the services that worked receive it again. This makes sure nothing is lost. See [Troubleshooting](Troubleshooting#i-get-the-same-notification-twice).
 
 ### How do I back up my settings?
 Back up the `/config` folder (or volume); `mailrise.conf` holds everything. The `/data` folder holds the admin login and the web interface's own backups. **Download YAML** on the Overview page saves a copy too.
