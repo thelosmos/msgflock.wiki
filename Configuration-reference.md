@@ -1,6 +1,6 @@
 # Configuration reference
 
-Everything Mailrise does is set in one YAML file, usually `/config/mailrise.conf` in Docker. The web interface writes it for you; this page is for checking a setting or editing by hand. The web interface's own settings are environment variables, listed further down.
+Everything MsgFlock does is set in one YAML file, usually `/config/msgflock.conf` in Docker. The web interface writes it for you; this page is for checking a setting or editing by hand. The web interface's own settings are environment variables, listed further down.
 
 New to YAML? Indentation matters (use spaces, not tabs), `key: value` makes a setting, and `- item` makes a list. Text with `*`, `[`, `:` or `#` must be in quotes.
 
@@ -8,11 +8,11 @@ New to YAML? Indentation matters (use spaces, not tabs), `key: value` makes a se
 
 ```yaml
 configs:                      # the recipients
-  alerts:                     # alerts@mailrise.xyz
+  alerts:                     # alerts@msgflock.local
     urls:
       - ntfys://home-alerts-7f3k9q
       - discord://WEBHOOK_ID/WEBHOOK_TOKEN
-    mailrise:
+    msgflock:
       title_template: "$subject ($from)"
       body_template: "$body"
       body_format: text       # text, html or markdown
@@ -20,7 +20,7 @@ configs:                      # the recipients
   cameras:
     urls:
       - pover://USER_KEY@APP_TOKEN
-    mailrise:
+    msgflock:
       match:
         from: "*@frontdoor.lan"
         subject: ["*motion*", "*person*"]
@@ -46,7 +46,7 @@ tls:                          # SMTP encryption
 
 smtp:
   enabled: true
-  # hostname: mailrise.home.lan
+  # hostname: msgflock.home.lan
   auth:
     basic:
       camera: a-password-made-for-this
@@ -68,15 +68,15 @@ http:                         # Apprise API input
 
 | Key | Type | Meaning |
 |---|---|---|
-| `configs.<name>` | mapping | A recipient. `<name>` is a name (`alerts` → `alerts@mailrise.xyz`), a full address (`alerts@home.lan`), or an [fnmatch](https://docs.python.org/3/library/fnmatch.html) pattern in quotes (`"cameras*"`, `"*@*"`). No dots in the name part. A bare pattern keeps the default domain, so `"*"` means `*@mailrise.xyz`. Checked in file order; the first match wins. |
-| `configs.<name>.urls` | list | Apprise URLs to notify. Everything under `<name>` except `mailrise` is an [Apprise YAML config](https://github.com/caronc/apprise/wiki/config_yaml), so its other keys (such as per-URL `tag`) work too. |
-| `configs.<name>.mailrise.title_template` | text | Notification title. Default `$subject ($from)`. See [templates](Filters-and-templates#templates-what-the-notification-says). |
-| `configs.<name>.mailrise.body_template` | text | Notification body. Default `$body`. |
-| `configs.<name>.mailrise.body_format` | `text`, `html` or `markdown` | Format of the body. Default: taken from the email. Set it if you change `body_template`. |
-| `configs.<name>.mailrise.match.from` | text or list | Only handle emails whose sender address matches one of these patterns (case ignored, display name dropped). Otherwise Mailrise tries the next recipient whose address fits. |
-| `configs.<name>.mailrise.match.subject` | text or list | Like `match.from`, for the subject. |
-| `configs.<name>.mailrise.match.input` | text or list | Only handle messages that arrive through these inputs: `smtp` (email) or `api` (the Apprise API). |
-| `configs.<name>.mailrise.match.login` | text or list | Only handle messages sent with one of these logins (patterns allowed): an `smtp.auth.basic` user, an `http.auth.basic` user, or an `http.auth.tokens` token name. Messages sent without a login never match. With several `match` conditions, a message must meet all of them. |
+| `configs.<name>` | mapping | A recipient. `<name>` is a name (`alerts` → `alerts@msgflock.local`), a full address (`alerts@home.lan`), or an [fnmatch](https://docs.python.org/3/library/fnmatch.html) pattern in quotes (`"cameras*"`, `"*@*"`). No dots in the name part. A bare pattern keeps the default domain, so `"*"` means `*@msgflock.local`. Checked in file order; the first match wins. |
+| `configs.<name>.urls` | list | Apprise URLs to notify. Everything under `<name>` except `msgflock` is an [Apprise YAML config](https://github.com/caronc/apprise/wiki/config_yaml), so its other keys (such as per-URL `tag`) work too. |
+| `configs.<name>.msgflock.title_template` | text | Notification title. Default `$subject ($from)`. See [templates](Filters-and-templates#templates-what-the-notification-says). |
+| `configs.<name>.msgflock.body_template` | text | Notification body. Default `$body`. |
+| `configs.<name>.msgflock.body_format` | `text`, `html` or `markdown` | Format of the body. Default: taken from the email. Set it if you change `body_template`. |
+| `configs.<name>.msgflock.match.from` | text or list | Only handle emails whose sender address matches one of these patterns (case ignored, display name dropped). Otherwise MsgFlock tries the next recipient whose address fits. |
+| `configs.<name>.msgflock.match.subject` | text or list | Like `match.from`, for the subject. |
+| `configs.<name>.msgflock.match.input` | text or list | Only handle messages that arrive through these inputs: `smtp` (email) or `api` (the Apprise API). |
+| `configs.<name>.msgflock.match.login` | text or list | Only handle messages sent with one of these logins (patterns allowed): an `smtp.auth.basic` user, an `http.auth.basic` user, or an `http.auth.tokens` token name. Messages sent without a login never match. With several `match` conditions, a message must meet all of them. |
 
 Template variables: `$subject`, `$from`, `$body`, `$to`, `$config`, `$type`. See [Filters and templates](Filters-and-templates).
 
@@ -113,7 +113,7 @@ See [Apprise API input](Apprise-API-input) for the request format.
 
 | Key | Type | Meaning |
 |---|---|---|
-| `import_code` | path | A Python file defining a module-level `router` (replaces the `configs` routing) and/or `authenticator` (replaces `smtp.auth`). See the [sample file](https://github.com/thelosmos/mailrise/blob/main/tests/noop_pluggable.py) and the [router API](https://github.com/thelosmos/mailrise/blob/main/src/mailrise/router.py). |
+| `import_code` | path | A Python file defining a module-level `router` (replaces the `configs` routing) and/or `authenticator` (replaces `smtp.auth`). See the [sample file](https://github.com/thelosmos/msgflock/blob/main/tests/noop_pluggable.py) and the [router API](https://github.com/thelosmos/msgflock/blob/main/src/msgflock/router.py). |
 
 ## Values from environment variables
 
@@ -134,43 +134,47 @@ Pass the variables to the container under `environment:`. If a variable is missi
 
 ## What needs a restart
 
-Mailrise checks its config file every 2 seconds and reloads it when it changes (also on `SIGHUP`). If the new file is invalid, it logs the error and keeps the previous configuration.
+MsgFlock checks its config file every 2 seconds and reloads it when it changes (also on `SIGHUP`). If the new file is invalid, it logs the error and keeps the previous configuration.
 
 Applied without a restart: recipients, URLs, filters (conditions), templates, SMTP logins (while authentication stays on), Apprise API logins and tokens.
 
 Need a restart: SMTP listen address and port, TLS mode and files, `smtp.hostname`, `import_code`, turning SMTP authentication on or off, and turning the SMTP or Apprise API input on or off or changing its address, port or certificate. The web interface tells you when a save needs one.
 
-The very first valid configuration, saved when Mailrise was started without one, starts the inputs straight away.
+The very first valid configuration, saved when MsgFlock was started without one, starts the inputs straight away.
 
 ## Web interface: environment variables
 
-Set these on the container (or the shell running `mailrise`).
+Set these on the container (or the shell running `msgflock`).
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `MAILRISE_WEB` | off | `1` turns the web interface on (same as `--web`). |
-| `MAILRISE_WEB_HOST` | `0.0.0.0` | Address to listen on. |
-| `MAILRISE_WEB_PORT` | `8443` | Port to listen on. |
-| `MAILRISE_WEB_TLS` | `auto` | `auto` serves HTTPS; `off` serves HTTP, for use behind a reverse proxy. |
-| `MAILRISE_WEB_CERTFILE` | self-signed | Certificate chain file. |
-| `MAILRISE_WEB_KEYFILE` | self-signed | Private key file. |
-| `MAILRISE_WEB_DATA` | `/data` | Folder for the admin login, session key, certificate and backups. |
-| `MAILRISE_WEB_ADMIN_USER` | `admin` | Admin user name created on first start. |
-| `MAILRISE_WEB_ADMIN_PASSWORD` | none | With this set, the admin account is created on first start without a setup token. |
-| `MAILRISE_WEB_SESSION_HOURS` | `12` | How long a sign-in lasts. |
-| `MAILRISE_WEB_FORWARDED_ALLOW_IPS` | `127.0.0.1` | Proxies whose `X-Forwarded-*` headers are trusted. `*` trusts all. |
-| `MAILRISE_WEB_SMTP_HOST` | `mailrise` | Where "Send a test email" connects. Use `127.0.0.1` when Mailrise and the web interface share a container (the usual case). |
-| `MAILRISE_WEB_BACKUPS` | `20` | How many backups to keep. |
+| `MSGFLOCK_WEB` | off | `1` turns the web interface on (same as `--web`). |
+| `MSGFLOCK_WEB_HOST` | `0.0.0.0` | Address to listen on. |
+| `MSGFLOCK_WEB_PORT` | `8443` | Port to listen on. |
+| `MSGFLOCK_WEB_TLS` | `auto` | `auto` serves HTTPS; `off` serves HTTP, for use behind a reverse proxy. |
+| `MSGFLOCK_WEB_CERTFILE` | self-signed | Certificate chain file. |
+| `MSGFLOCK_WEB_KEYFILE` | self-signed | Private key file. |
+| `MSGFLOCK_WEB_DATA` | `/data` | Folder for users, sign-in settings, session key, certificate and backups. |
+| `MSGFLOCK_WEB_ADMIN_USER` | `admin` | Admin user name created on first start. |
+| `MSGFLOCK_WEB_ADMIN_PASSWORD` | none | With this set, the admin account is created on first start without a setup token. |
+| `MSGFLOCK_WEB_ADMIN_RESET` | off | `1` resets the `MSGFLOCK_WEB_ADMIN_USER` account to an enabled admin with `MSGFLOCK_WEB_ADMIN_PASSWORD` at start. Remove it afterwards. |
+| `MSGFLOCK_WEB_SESSION_HOURS` | `12` | How long a sign-in lasts. |
+| `MSGFLOCK_WEB_FORWARDED_ALLOW_IPS` | `127.0.0.1` | Proxies whose `X-Forwarded-*` headers are trusted. `*` trusts all. |
+| `MSGFLOCK_WEB_SMTP_HOST` | `msgflock` | Where "Send a test email" connects. Use `127.0.0.1` when MsgFlock and the web interface share a container (the usual case). |
+| `MSGFLOCK_WEB_BACKUPS` | `20` | How many backups to keep. |
+| `MSGFLOCK_WEB_MESSAGE_LOG` | on | `off` keeps no [message log](Web-interface-tour#messages) or recipient counters. |
+
+Sign-in and single sign-on settings (`MSGFLOCK_WEB_LOCAL_LOGIN`, `MSGFLOCK_WEB_OIDC_*`, `MSGFLOCK_WEB_HEADER_*`, `MSGFLOCK_WEB_*_GROUPS`, `MSGFLOCK_WEB_DEFAULT_ROLE`) are listed on [Users, roles and single sign-on](Users-roles-and-single-sign-on#all-settings).
 
 ## Command line
 
 ```
-mailrise [--web] [--no-reload] [--reload-interval SECONDS] [-v | -vv] CONFIG
+msgflock [--web] [--no-reload] [--reload-interval SECONDS] [-v | -vv] CONFIG
 ```
 
 | Option | Meaning |
 |---|---|
-| `CONFIG` | Path to the config file (`-` reads standard input). In Docker this is the container's command, e.g. `/config/mailrise.conf`; the image's default is `/etc/mailrise.conf`. |
+| `CONFIG` | Path to the config file (`-` reads standard input). In Docker this is the container's command, e.g. `/config/msgflock.conf`; the image's default is `/etc/msgflock.conf`. |
 | `--web` | Serve the web interface. |
 | `--no-reload` | Don't watch the config file. |
 | `--reload-interval` | Seconds between checks (default 2). |
@@ -181,7 +185,8 @@ mailrise [--web] [--no-reload] [--reload-interval SECONDS] [-v | -vv] CONFIG
 
 | File | What |
 |---|---|
-| `admin.json` | Admin user name and Argon2 password hash. Delete it to reset the account. |
+| `users.json` | Users, roles and Argon2 password hashes. (`admin.json.migrated` is the old single-admin file, if you upgraded.) |
+| `auth.json` | Sign-in settings saved from the Sign-in page. |
 | `session.key` | Signs login cookies. Delete it to sign everyone out. |
 | `selfsigned.crt`, `selfsigned.key` | The self-signed certificate, if you didn't provide one. Delete both to make a new one. |
 | `backups/` | Previous versions of the config file. |

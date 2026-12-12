@@ -1,1 +1,1 @@
-[Mailrise](https://github.com/thelosmos/mailrise) · [Report a problem](https://github.com/thelosmos/mailrise/issues) · [Apprise services](https://github.com/caronc/apprise/wiki) · Based on [YoRyan/mailrise](https://github.com/YoRyan/mailrise)
+[MsgFlock](https://github.com/thelosmos/msgflock) · [Report a problem](https://github.com/thelosmos/msgflock/issues) · [Apprise services](https://github.com/caronc/apprise/wiki) · Based on [YoRyan/mailrise](https://github.com/YoRyan/mailrise)

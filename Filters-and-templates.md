@@ -11,14 +11,14 @@ Normally an address maps to one recipient. Filters let one address go different 
 - **how it arrived**: by email (SMTP) or through the [Apprise API](Apprise-API-input),
 - **which login or API token** was used to send it.
 
-Typical uses: all cameras send to `cameras@mailrise.xyz`, but the front door camera's motion alerts go to your phone while everything else goes to a quiet Discord channel. Or Home Assistant and your NAS both send to `alerts@`, and you want Home Assistant's messages (sent with its own token) somewhere else.
+Typical uses: all cameras send to `cameras@msgflock.local`, but the front door camera's motion alerts go to your phone while everything else goes to a quiet Discord channel. Or Home Assistant and your NAS both send to `alerts@`, and you want Home Assistant's messages (sent with its own token) somewhere else.
 
 In the web interface, open a recipient and fill in **Only for some messages**:
 
 ![Recipient conditions](images/recipient-conditions.png)
 
 - **Arrives through**: untick **SMTP (email)** or **Apprise API** to accept messages from only one input. Both ticked (the default) means no condition.
-- **Login is any of**: one per line. An [SMTP login](Send-email-to-Mailrise#require-a-login), an Apprise API login, or an API **token name** (see [Apprise API input](Apprise-API-input#logins-and-named-tokens)). The page lists the names you have. Messages sent **without** a login never match a login condition.
+- **Login is any of**: one per line. An [SMTP login](Send-email-to-MsgFlock#require-a-login), an Apprise API login, or an API **token name** (see [Apprise API input](Apprise-API-input#logins-and-named-tokens)). The page lists the names you have. Messages sent **without** a login never match a login condition.
 - **Sender address is any of**: one pattern per line, for example `*@frontdoor.lan`.
 - **Subject is any of**: one pattern per line, for example `*motion*`.
 
@@ -33,7 +33,7 @@ How matching works:
 
 ### What happens when a message doesn't match
 
-Mailrise moves on to the **next recipient in the list whose address also fits**. If none is left, that message isn't forwarded (the log says `No configuration for … matches this message`, and an Apprise API request gets a 404).
+MsgFlock moves on to the **next recipient in the list whose address also fits**. If none is left, that message isn't forwarded (the log says `No configuration for … matches this message`, and an Apprise API request gets a 404).
 
 Because every recipient's address must be unique, the fallback uses a wildcard. The pattern looks like this:
 
@@ -51,7 +51,7 @@ configs:
   cameras:
     urls:
       - pover://USER_KEY@APP_TOKEN
-    mailrise:
+    msgflock:
       match:
         from: "*@frontdoor.lan"
         subject:
@@ -63,7 +63,7 @@ configs:
       - discord://WEBHOOK_ID/WEBHOOK_TOKEN
 ```
 
-Requests through the [Apprise API input](Apprise-API-input) are filtered the same way: the title counts as the subject, and the sender is always `apprise-api@mailrise.xyz`.
+Requests through the [Apprise API input](Apprise-API-input) are filtered the same way: the title counts as the subject, and the sender is always `apprise-api@msgflock.local`.
 
 ### Example: one address, different services per sender app
 
@@ -79,7 +79,7 @@ configs:
   alerts:
     urls:
       - ntfys://home-alerts-7f3k9q
-    mailrise:
+    msgflock:
       match:
         input: api
         login: homeassistant
@@ -117,8 +117,8 @@ Write a variable with a `$`. Use `${name}` when letters follow directly, as in `
 | `$subject` | The email subject | `Motion detected` |
 | `$from` | The sender as written in the email | `Front Door <cam@frontdoor.lan>` |
 | `$body` | The email body text | `Motion on channel 1 at 14:02` |
-| `$to` | The recipient's full address | `cameras@mailrise.xyz` |
-| `$config` | The name part of the address, or the full address if it isn't on `mailrise.xyz` | `cameras` |
+| `$to` | The recipient's full address | `cameras@msgflock.local` |
+| `$config` | The name part of the address, or the full address if it isn't on `msgflock.local` | `cameras` |
 | `$type` | The notification type | `info`, `success`, `warning` or `failure` |
 
 Unknown variables are left as they are, and a literal dollar sign is written `$$`.
@@ -145,7 +145,7 @@ Label notifications by the device:
 Title template:  [$config] $subject
 ```
 
-If you change the body template away from `$body`, set **Body format** explicitly (usually `text`), since Mailrise can no longer tell what format your text is in.
+If you change the body template away from `$body`, set **Body format** explicitly (usually `text`), since MsgFlock can no longer tell what format your text is in.
 
 In YAML:
 
@@ -155,7 +155,7 @@ configs:
     urls:
       - tgram://BOT_TOKEN
       - discord://WEBHOOK_ID/WEBHOOK_TOKEN
-    mailrise:
+    msgflock:
       title_template: "Urgent: ${body}"
       body_template: ""
       body_format: text
@@ -163,4 +163,4 @@ configs:
 
 ### HTML emails
 
-Many devices send HTML email. Mailrise passes HTML to Apprise as HTML, and Apprise converts it to plain text for services that can't show HTML.
+Many devices send HTML email. MsgFlock passes HTML to Apprise as HTML, and Apprise converts it to plain text for services that can't show HTML.

@@ -1,8 +1,8 @@
 # Example: Linux servers and scripts
 
-Linux servers send mail for `cron` job output, disk health (`smartd`), updates (`unattended-upgrades`), RAID (`mdadm`) and more. Point that mail at Mailrise. For your own scripts, the [Apprise API input](Apprise-API-input) is often even simpler.
+Linux servers send mail for `cron` job output, disk health (`smartd`), updates (`unattended-upgrades`), RAID (`mdadm`) and more. Point that mail at MsgFlock. For your own scripts, the [Apprise API input](Apprise-API-input) is often even simpler.
 
-## Option 1: msmtp (send all system mail to Mailrise)
+## Option 1: msmtp (send all system mail to MsgFlock)
 
 `msmtp` is a tiny program that acts as `sendmail` and forwards everything to one SMTP server.
 
@@ -16,14 +16,14 @@ Create `/etc/msmtprc`:
 defaults
 logfile        /var/log/msmtp.log
 
-account        mailrise
+account        msgflock
 host           192.168.1.20
 port           8025
 auth           off
 tls            off
 from           %H@home.lan
 
-account default : mailrise
+account default : msgflock
 
 # Send mail for local users (root, cron) to this recipient
 aliases        /etc/aliases
@@ -32,8 +32,8 @@ aliases        /etc/aliases
 and `/etc/aliases`:
 
 ```
-root: server.failure@mailrise.xyz
-default: server@mailrise.xyz
+root: server.failure@msgflock.local
+default: server@msgflock.local
 ```
 
 (`%H` becomes the machine's host name, so you can see which server sent it.)
@@ -46,7 +46,7 @@ printf 'Subject: Hello from %s\n\nmsmtp works.\n' "$(hostname)" | sendmail root
 
 Now `cron` output, `smartd` and other tools that email root notify you. In crontab, `MAILTO=root` (the default) sends job output; set `MAILTO=""` on jobs that shouldn't.
 
-If you created an [SMTP login](Send-email-to-Mailrise#require-a-login), use `auth on`, `user …` and `password …` instead of `auth off`.
+If you created an [SMTP login](Send-email-to-MsgFlock#require-a-login), use `auth on`, `user …` and `password …` instead of `auth off`.
 
 ## Option 2: curl from a script (Apprise API)
 
@@ -60,7 +60,7 @@ else
   TYPE=failure; MSG="Backup FAILED"
 fi
 curl -s -X POST http://192.168.1.20:8000/notify/backups \
-  -H "Authorization: Bearer $MAILRISE_TOKEN" \
+  -H "Authorization: Bearer $MSGFLOCK_TOKEN" \
   -d "title=$(hostname) backup" -d "body=$MSG" -d "type=$TYPE"
 ```
 
@@ -68,7 +68,7 @@ Attach a file (a log, a picture):
 
 ```bash
 curl -X POST http://192.168.1.20:8000/notify/backups \
-  -H "Authorization: Bearer $MAILRISE_TOKEN" \
+  -H "Authorization: Bearer $MSGFLOCK_TOKEN" \
   -F title="Backup log" -F body="See attached" -F attach=@/var/log/backup.log
 ```
 
@@ -77,10 +77,10 @@ curl -X POST http://192.168.1.20:8000/notify/backups \
 `curl` can also send email:
 
 ```bash
-printf 'From: %s@home.lan\nTo: alerts@mailrise.xyz\nSubject: Disk almost full\n\n%s\n' \
+printf 'From: %s@home.lan\nTo: alerts@msgflock.local\nSubject: Disk almost full\n\n%s\n' \
   "$(hostname)" "$(df -h /)" > /tmp/mail.txt
 curl -s smtp://192.168.1.20:8025 --mail-from "$(hostname)@home.lan" \
-  --mail-rcpt alerts@mailrise.xyz --upload-file /tmp/mail.txt
+  --mail-rcpt alerts@msgflock.local --upload-file /tmp/mail.txt
 ```
 
 ## Option 4: Python
@@ -91,7 +91,7 @@ from email.message import EmailMessage
 
 msg = EmailMessage()
 msg["From"] = "script@home.lan"
-msg["To"] = "alerts@mailrise.xyz"
+msg["To"] = "alerts@msgflock.local"
 msg["Subject"] = "Job finished"
 msg.set_content("All done.")
 
@@ -103,8 +103,8 @@ Or use the [Apprise](https://github.com/caronc/apprise) library itself with `app
 
 ## Monitoring tools
 
-- **Uptime Kuma**: add a notification of type **SMTP (Email)** with host Mailrise, port 8025, security **None**, and "To" `uptime.failure@mailrise.xyz`. Or choose the **Apprise** type with `apprise://user:pass@192.168.1.20:8000/uptime`.
-- **Healthchecks, Grafana, Zabbix, Netdata, Watchtower** and others: use their email/SMTP settings with the values from [Send email to Mailrise](Send-email-to-Mailrise), or their Apprise support if they have it.
+- **Uptime Kuma**: add a notification of type **SMTP (Email)** with host MsgFlock, port 8025, security **None**, and "To" `uptime.failure@msgflock.local`. Or choose the **Apprise** type with `apprise://user:pass@192.168.1.20:8000/uptime`.
+- **Healthchecks, Grafana, Zabbix, Netdata, Watchtower** and others: use their email/SMTP settings with the values from [Send email to MsgFlock](Send-email-to-MsgFlock), or their Apprise support if they have it.
 
 ### Watchtower example
 
@@ -114,11 +114,11 @@ Or use the [Apprise](https://github.com/caronc/apprise) library itself with `app
     environment:
       WATCHTOWER_NOTIFICATIONS: email
       WATCHTOWER_NOTIFICATION_EMAIL_FROM: watchtower@home.lan
-      WATCHTOWER_NOTIFICATION_EMAIL_TO: updates@mailrise.xyz
-      WATCHTOWER_NOTIFICATION_EMAIL_SERVER: mailrise
+      WATCHTOWER_NOTIFICATION_EMAIL_TO: updates@msgflock.local
+      WATCHTOWER_NOTIFICATION_EMAIL_SERVER: msgflock
       WATCHTOWER_NOTIFICATION_EMAIL_SERVER_PORT: 8025
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
 ```
 
-(`mailrise` works as the server name when both containers are in the same Compose file.)
+(`msgflock` works as the server name when both containers are in the same Compose file.)

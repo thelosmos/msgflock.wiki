@@ -1,34 +1,35 @@
 # Recipients and notification services
 
-A **recipient** is an email address Mailrise accepts, plus the notification services (Apprise URLs) it sends to. This page explains addresses, notification types and Apprise URLs, with tips for popular services.
+A **recipient** is an email address MsgFlock accepts, plus the notification services (Apprise URLs) it sends to. This page explains addresses, notification types and Apprise URLs, with tips for popular services.
 
 ## Addresses
 
 | You write | Devices send to | Notes |
 |---|---|---|
-| `alerts` | `alerts@mailrise.xyz` | A plain name gets the default domain `mailrise.xyz`. |
+| `alerts` | `alerts@msgflock.local` | A plain name gets the default domain `msgflock.local`. |
 | `alerts@home.lan` | `alerts@home.lan` | Use your own domain if a device insists on a "real-looking" address. |
-| `"cameras*"` | `cameras@mailrise.xyz`, `cameras-garage@mailrise.xyz`, … | Wildcards: `*` matches anything, `?` one character, `[abc]` one of a set. |
+| `"cameras*"` | `cameras@msgflock.local`, `cameras-garage@msgflock.local`, … | Wildcards: `*` matches anything, `?` one character, `[abc]` one of a set. |
 | `"*@home.lan"` | any name at `home.lan` | |
 | `"*@*"` | anything at all | A catch-all. Put it **last**. |
 
 Rules to remember:
 
 - **No dots in the name part.** Dots are reserved for notification types (below). `my.alerts` is not allowed.
-- **A wildcard alone keeps the default domain.** `"*"` means `*@mailrise.xyz`, not "everything". For everything, use `"*@*"`.
-- **First match wins.** Mailrise checks recipients from top to bottom and uses the first one whose address fits (and whose [conditions](Filters-and-templates) match). Put specific addresses above wildcards. The tester at the bottom of the **Recipients** page shows which one a message would reach.
+- **A wildcard alone keeps the default domain.** `"*"` means `*@msgflock.local`, not "everything". For everything, use `"*@*"`.
+- **First match wins.** MsgFlock checks recipients from top to bottom and uses the first one whose address fits (and whose [conditions](Filters-and-templates) match). Put specific addresses above wildcards. The tester at the bottom of the **Recipients** page shows which one a message would reach.
 - **Quote wildcards** when writing YAML by hand: `"cameras*":`. The web interface does this for you.
-- `mailrise.xyz` is only a label. Mailrise never contacts it and no real mail is involved.
+- `msgflock.local` is only a label. MsgFlock never contacts it and no real mail is involved.
+- **Old addresses still work.** Mail to `name@mailrise.xyz`, the default of the original Mailrise and of MsgFlock before 2.0, reaches the same recipient as `name@msgflock.local`.
 
-An email can have several recipients (To, Cc). Mailrise sends a notification for each one it knows.
+An email can have several recipients (To, Cc). MsgFlock sends a notification for each one it knows.
 
 ## Notification types
 
 Add `.info`, `.success`, `.warning` or `.failure` after the name:
 
 ```
-backups.success@mailrise.xyz
-backups.failure@mailrise.xyz
+backups.success@msgflock.local
+backups.failure@msgflock.local
 ```
 
 Both go to the `backups` recipient. Services that support types (Discord, Slack, Pushover priority, ntfy tags and others) show a different color or icon. Without a suffix the type is `info`. The type is also available to templates as `$type`.
@@ -86,4 +87,4 @@ configs:
       - !env_var CATCH_ALL_URL
 ```
 
-The `-` before each URL matters: `urls` must be a list, even with one entry. Everything under a recipient other than `mailrise:` is passed to Apprise as an [Apprise YAML config](https://github.com/caronc/apprise/wiki/config_yaml), so Apprise features such as per-URL `tag` work. See the [Configuration reference](Configuration-reference).
+The `-` before each URL matters: `urls` must be a list, even with one entry. Everything under a recipient other than `msgflock:` is passed to Apprise as an [Apprise YAML config](https://github.com/caronc/apprise/wiki/config_yaml), so Apprise features such as per-URL `tag` work. See the [Configuration reference](Configuration-reference).

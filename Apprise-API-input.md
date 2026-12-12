@@ -1,13 +1,13 @@
 # Apprise API input (sending over HTTP)
 
-Besides email, Mailrise can accept notifications over HTTP, speaking the same language as an [Apprise API](https://github.com/caronc/apprise-api) server. Anything that can notify an Apprise API server can send to Mailrise: Home Assistant's Apprise integration, other apps that take an Apprise URL, or a one-line `curl` in a script.
+Besides email, MsgFlock can accept notifications over HTTP, speaking the same language as an [Apprise API](https://github.com/caronc/apprise-api) server. Anything that can notify an Apprise API server can send to MsgFlock: Home Assistant's Apprise integration, other apps that take an Apprise URL, or a one-line `curl` in a script.
 
 Requests go to the same recipients as email, so you set up services once and use them from both.
 
 ## Turn it on
 
 1. In the web interface, open **Inputs** and switch **Apprise API (HTTP)** on. Keep port `8000` unless it's taken.
-2. Click **Save**, then **restart Mailrise** (`docker compose restart mailrise`).
+2. Click **Save**, then **restart MsgFlock** (`docker compose restart msgflock`).
 3. Make sure port 8000 is published in your Compose file (`- "8000:8000"`; the example file already has it).
 4. Open **Logins** → **Apprise API** and add a login or **Generate a token**. Without either, anyone who can reach port 8000 can send notifications.
 
@@ -71,23 +71,23 @@ Answers:
 | `400` | Something is missing or wrong in the request (the message says what). |
 | `401` | Login or token missing or wrong. |
 | `404` | No recipient matches. |
-| `424` | Mailrise accepted it, but a notification service failed. Check the log. |
+| `424` | MsgFlock accepted it, but a notification service failed. Check the log. |
 | `503` | The API is not configured. |
 
 ## How a request is handled
 
-Each request is treated exactly like an email to `<recipient>@mailrise.xyz`:
+Each request is treated exactly like an email to `<recipient>@msgflock.local`:
 
 - the **title** is the subject,
-- the sender is `apprise-api@mailrise.xyz` (useful in sender [filters](Filters-and-templates)),
+- the sender is `apprise-api@msgflock.local` (useful in sender [filters](Filters-and-templates)),
 - the **type** works like the `.failure` suffix on an email address,
 - recipient **templates** apply.
 
-Only recipients you configured can be reached. Unlike a real Apprise API server, Mailrise doesn't accept Apprise URLs inside requests, so nobody can use it to send to arbitrary services.
+Only recipients you configured can be reached. Unlike a real Apprise API server, MsgFlock doesn't accept Apprise URLs inside requests, so nobody can use it to send to arbitrary services.
 
 ## Logins and named tokens
 
-Each API login has a user name, and each token has a **name** (for example `homeassistant`, `backup-script`). Mailrise logs which login or token sent a request, and recipients can use it as a condition: tick only **Apprise API** under **Arrives through** and put the name under **Login is** to give one app's messages a destination of their own. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
+Each API login has a user name, and each token has a **name** (for example `homeassistant`, `backup-script`). MsgFlock logs which login or token sent a request, and recipients can use it as a condition: tick only **Apprise API** under **Arrives through** and put the name under **Login is** to give one app's messages a destination of their own. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
 
 ## Tags
 
@@ -119,4 +119,4 @@ smtp:
   enabled: false
 ```
 
-Without Docker, the API needs the web extra: `pip install "mailrise[web] @ git+https://github.com/thelosmos/mailrise"`.
+Without Docker, the API needs the web extra: `pip install "msgflock[web] @ git+https://github.com/thelosmos/msgflock"`.

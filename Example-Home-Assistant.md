@@ -1,32 +1,32 @@
 # Example: Home Assistant
 
-Mailrise and Home Assistant work together in both directions:
+MsgFlock and Home Assistant work together in both directions:
 
-- **Home Assistant → Mailrise**: HA automations send notifications through Mailrise, reusing the services you already set up there.
-- **Mailrise → Home Assistant**: emails from devices show up in HA (persistent notifications or the HA phone app).
+- **Home Assistant → MsgFlock**: HA automations send notifications through MsgFlock, reusing the services you already set up there.
+- **MsgFlock → Home Assistant**: emails from devices show up in HA (persistent notifications or the HA phone app).
 
-## Home Assistant sends through Mailrise
+## Home Assistant sends through MsgFlock
 
 ### Option A: the Apprise integration (recommended)
 
-Home Assistant has a built-in [Apprise integration](https://www.home-assistant.io/integrations/apprise/), which can talk to Mailrise's [Apprise API input](Apprise-API-input).
+Home Assistant has a built-in [Apprise integration](https://www.home-assistant.io/integrations/apprise/), which can talk to MsgFlock's [Apprise API input](Apprise-API-input).
 
-1. In Mailrise, turn on the Apprise API under **Inputs**, restart, and add a login under **Logins** → **Apprise API**, for example user `homeassistant`.
+1. In MsgFlock, turn on the Apprise API under **Inputs**, restart, and add a login under **Logins** → **Apprise API**, for example user `homeassistant`.
 2. Add this to Home Assistant's `configuration.yaml`:
 
    ```yaml
    notify:
-     - name: mailrise
+     - name: msgflock
        platform: apprise
        url: apprise://homeassistant:YOUR_PASSWORD@192.168.1.20:8000/alerts
    ```
 
-   `alerts` is the Mailrise recipient. Better: keep the password in `secrets.yaml` and write `url: !secret mailrise_url`.
+   `alerts` is the MsgFlock recipient. Better: keep the password in `secrets.yaml` and write `url: !secret msgflock_url`.
 3. Restart Home Assistant.
 4. Test in **Developer tools** → **Actions** with:
 
    ```yaml
-   action: notify.mailrise
+   action: notify.msgflock
    data:
      title: Test from Home Assistant
      message: Hello!
@@ -42,40 +42,40 @@ automation:
         entity_id: sensor.washer_status
         to: "idle"
     actions:
-      - action: notify.mailrise
+      - action: notify.msgflock
         data:
           title: Laundry
           message: The washing machine is done.
 ```
 
-To send to a different Mailrise recipient, add another `notify` entry with a different name and recipient, e.g. `apprise://…:8000/family`.
+To send to a different MsgFlock recipient, add another `notify` entry with a different name and recipient, e.g. `apprise://…:8000/family`.
 
-Because Home Assistant uses its own login, you can also keep one address and route HA's messages separately: on the Mailrise recipient, tick only **Apprise API** under **Arrives through** and put `homeassistant` under **Login is**. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
+Because Home Assistant uses its own login, you can also keep one address and route HA's messages separately: on the MsgFlock recipient, tick only **Apprise API** under **Arrives through** and put `homeassistant` under **Login is**. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
 
 ### Option B: the SMTP integration
 
-Home Assistant's [SMTP integration](https://www.home-assistant.io/integrations/smtp/) can email Mailrise directly, no Apprise API needed:
+Home Assistant's [SMTP integration](https://www.home-assistant.io/integrations/smtp/) can email MsgFlock directly, no Apprise API needed:
 
 ```yaml
 notify:
-  - name: mailrise_email
+  - name: msgflock_email
     platform: smtp
     server: 192.168.1.20
     port: 8025
     encryption: none
     sender: homeassistant@home.lan
-    recipient: alerts@mailrise.xyz
+    recipient: alerts@msgflock.local
 ```
 
-The message's title becomes the subject. Use `alerts.failure@mailrise.xyz` as the recipient in a second entry for urgent alerts.
+The message's title becomes the subject. Use `alerts.failure@msgflock.local` as the recipient in a second entry for urgent alerts.
 
 > Home Assistant changes how integrations are configured from time to time. If YAML setup is refused, check the integration's page linked above for the current steps; the values stay the same.
 
-## Mailrise sends to Home Assistant
+## MsgFlock sends to Home Assistant
 
 ### As a notification in HA or on the HA phone app
 
-Add a service to a Mailrise recipient: **Add a service…** → **Home Assistant**. You need:
+Add a service to a MsgFlock recipient: **Add a service…** → **Home Assistant**. You need:
 
 - **Hostname**: HA's address, e.g. `192.168.1.30`, and **Port** `8123`.
 - **Long-Lived Access Token**: in HA, click your profile → **Security** → **Long-lived access tokens** → **Create token**.
@@ -85,7 +85,7 @@ The URL looks like `hassio://192.168.1.30:8123/ACCESS_TOKEN` (`hassios://` for H
 
 ### As an event that triggers automations
 
-Mailrise can call a Home Assistant **webhook** with Apprise's JSON service (`json://`). Create an automation with a webhook trigger in HA, note its webhook ID, and add this URL to a Mailrise recipient:
+MsgFlock can call a Home Assistant **webhook** with Apprise's JSON service (`json://`). Create an automation with a webhook trigger in HA, note its webhook ID, and add this URL to a MsgFlock recipient:
 
 ```
 json://192.168.1.30:8123/api/webhook/YOUR_WEBHOOK_ID

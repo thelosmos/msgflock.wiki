@@ -1,6 +1,6 @@
 # Install with Docker Compose
 
-This is the recommended way to run Mailrise. It takes about five minutes.
+This is the recommended way to run MsgFlock. It takes about five minutes.
 
 ## What you need
 
@@ -11,30 +11,30 @@ This is the recommended way to run Mailrise. It takes about five minutes.
 ## Step 1: create a folder
 
 ```bash
-mkdir mailrise
-cd mailrise
+mkdir msgflock
+cd msgflock
 ```
 
 ## Step 2: create `docker-compose.yml`
 
-Create a file called `docker-compose.yml` in that folder with this content. (It's the same as the [one in the repository](https://github.com/thelosmos/mailrise/blob/main/docker-compose.yml), without the `build:` line.)
+Create a file called `docker-compose.yml` in that folder with this content. (It's the same as the [one in the repository](https://github.com/thelosmos/msgflock/blob/main/docker-compose.yml), without the `build:` line.)
 
 ```yaml
 services:
-  mailrise:
-    image: ghcr.io/thelosmos/mailrise:latest
-    container_name: mailrise
+  msgflock:
+    image: ghcr.io/thelosmos/msgflock:latest
+    container_name: msgflock
     restart: unless-stopped
-    command: ["/config/mailrise.conf"]
+    command: ["/config/msgflock.conf"]
     environment:
-      MAILRISE_WEB: "1"
-      MAILRISE_WEB_SMTP_HOST: "127.0.0.1"
+      MSGFLOCK_WEB: "1"
+      MSGFLOCK_WEB_SMTP_HOST: "127.0.0.1"
     ports:
       - "8025:8025"   # SMTP: devices send email here
       - "8443:8443"   # web interface (HTTPS)
       - "8000:8000"   # Apprise API input, if you turn it on
     volumes:
-      - config:/config   # mailrise.conf
+      - config:/config   # msgflock.conf
       - data:/data       # admin login, certificate, backups
 
 volumes:
@@ -46,15 +46,15 @@ What each part means:
 
 | Line | Why it's there |
 |---|---|
-| `image` | Downloads Mailrise from the GitHub Container Registry. |
-| `restart: unless-stopped` | Starts Mailrise again after a reboot. |
-| `command` | Tells Mailrise where its config file is (inside the container). |
-| `MAILRISE_WEB: "1"` | Turns on the web interface. |
-| `MAILRISE_WEB_SMTP_HOST` | Lets the "Send a test email" button reach Mailrise inside the same container. |
+| `image` | Downloads MsgFlock from the GitHub Container Registry. |
+| `restart: unless-stopped` | Starts MsgFlock again after a reboot. |
+| `command` | Tells MsgFlock where its config file is (inside the container). |
+| `MSGFLOCK_WEB: "1"` | Turns on the web interface. |
+| `MSGFLOCK_WEB_SMTP_HOST` | Lets the "Send a test email" button reach MsgFlock inside the same container. |
 | `ports` | Makes the three ports reachable from your network. The number on the left is the port on your server; change it if it's already in use. |
 | `volumes` | Keeps your settings when the container is updated or recreated. |
 
-> **Tip:** if you'd rather see the files on disk, replace the two volumes with folders, for example `./config:/config` and `./data:/data`, and run `mkdir config data && sudo chown 999:999 config data` first. Mailrise runs as user 999 and must be able to write to both folders.
+> **Tip:** if you'd rather see the files on disk, replace the two volumes with folders, for example `./config:/config` and `./data:/data`, and run `mkdir config data && sudo chown 999:999 config data` first. MsgFlock runs as user 999 and must be able to write to both folders.
 
 ## Step 3: start it
 
@@ -62,42 +62,42 @@ What each part means:
 docker compose up -d
 ```
 
-Docker downloads the image and starts Mailrise in the background.
+Docker downloads the image and starts MsgFlock in the background.
 
 ## Step 4: find the setup token
 
 ```bash
-docker compose logs mailrise
+docker compose logs msgflock
 ```
 
 Look for a line like this:
 
 ```
-WARNING:mailrise_web.app:No admin account yet. Open the web interface and use this setup token to create one: 3kP9x…
+WARNING:msgflock_web.app:No admin account yet. Open the web interface and use this setup token to create one: 3kP9x…
 ```
 
 Copy the token (everything after `create one:`). You'll also see this, which is normal on a first start:
 
 ```
-WARNING:mailrise.skeleton:No usable configuration at /config/mailrise.conf yet. The SMTP server will start once a valid configuration is saved from the web interface.
+WARNING:msgflock.skeleton:No usable configuration at /config/msgflock.conf yet. The SMTP server will start once a valid configuration is saved from the web interface.
 ```
 
 ## Step 5: open the web interface
 
 In your browser, go to `https://<server-ip>:8443`, for example `https://192.168.1.20:8443`. Note the **https**.
 
-Your browser will warn that the connection is not private. That's expected: Mailrise made its own certificate. Click **Advanced** and then **Proceed** (Chrome/Edge) or **Accept the Risk and Continue** (Firefox). To get rid of the warning for good, see [HTTPS and reverse proxies](HTTPS-and-reverse-proxies).
+Your browser will warn that the connection is not private. That's expected: MsgFlock made its own certificate. Click **Advanced** and then **Proceed** (Chrome/Edge) or **Accept the Risk and Continue** (Firefox). To get rid of the warning for good, see [HTTPS and reverse proxies](HTTPS-and-reverse-proxies).
 
 Now continue with [First-run setup](First-run-setup).
 
 ## Everyday commands
 
-Run these in the `mailrise` folder.
+Run these in the `msgflock` folder.
 
 | To… | Run |
 |---|---|
-| See the logs | `docker compose logs -f mailrise` (Ctrl+C to stop watching) |
-| Restart | `docker compose restart mailrise` |
+| See the logs | `docker compose logs -f msgflock` (Ctrl+C to stop watching) |
+| Restart | `docker compose restart msgflock` |
 | Stop | `docker compose down` (your settings are kept) |
 | Update to the latest version | `docker compose pull && docker compose up -d` |
 
@@ -107,11 +107,11 @@ Add these under `environment:` if you need them. The full list is in the [Config
 
 ```yaml
       # Create the admin account without a setup token:
-      MAILRISE_WEB_ADMIN_USER: admin
-      MAILRISE_WEB_ADMIN_PASSWORD: a-long-password-here
+      MSGFLOCK_WEB_ADMIN_USER: admin
+      MSGFLOCK_WEB_ADMIN_PASSWORD: a-long-password-here
       # Use your own certificate (mount it into the container too):
-      MAILRISE_WEB_CERTFILE: /certs/fullchain.pem
-      MAILRISE_WEB_KEYFILE: /certs/privkey.pem
+      MSGFLOCK_WEB_CERTFILE: /certs/fullchain.pem
+      MSGFLOCK_WEB_KEYFILE: /certs/privkey.pem
 ```
 
-If a device can only send email to port 25, map it to Mailrise's port with `"25:8025"` under `ports:`. Mailrise itself keeps listening on 8025 inside the container.
+If a device can only send email to port 25, map it to MsgFlock's port with `"25:8025"` under `ports:`. MsgFlock itself keeps listening on 8025 inside the container.
