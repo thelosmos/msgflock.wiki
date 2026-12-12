@@ -1,6 +1,6 @@
 # Send email to MsgFlock (the SMTP input)
 
-The SMTP input is how devices deliver email to MsgFlock. It's on by default and listens on port **8025**.
+The SMTP input is how devices deliver email to MsgFlock. It's on by default and listens on port 8025.
 
 ## Settings for your devices
 
@@ -8,14 +8,14 @@ The SMTP input is how devices deliver email to MsgFlock. It's on by default and 
 |---|---|
 | SMTP server / mail server / host | The IP or name of the machine running MsgFlock, e.g. `192.168.1.20` |
 | Port | `8025` (or whatever you mapped it to, e.g. `25`) |
-| Security / encryption / SSL / TLS | **None**, unless you set up TLS below |
-| Authentication | **Off**, unless you added SMTP logins below |
+| Security / encryption / SSL / TLS | None, unless you set up TLS below |
+| Authentication | Off, unless you added SMTP logins below |
 | Sender / From | Anything that looks like an address, e.g. `nas@home.lan` |
 | Recipient / To | A recipient, e.g. `alerts@msgflock.local` or `alerts.failure@msgflock.local` |
 
 If the device has a **test** button, use it, then check the MsgFlock log (`docker compose logs msgflock`). A line such as `Accepted email: nas@home.lan ➤ alerts@msgflock.local …` means the email arrived.
 
-> **Note:** MsgFlock accepts emails even for addresses it doesn't know, so a device's test can say "success" while nothing is sent. The log then shows `Recipient is not configured: …`. See [Troubleshooting](Troubleshooting).
+> MsgFlock accepts emails even for addresses it doesn't know, so a device's test can say "success" while nothing is sent. The log then shows `Recipient is not configured: …`. See [Troubleshooting](Troubleshooting).
 
 ## Devices that only allow port 25 (or 465, 587)
 
@@ -33,7 +33,7 @@ Make sure nothing else on the host (such as Postfix) already uses that port. Por
 By default anyone who can reach port 8025 can send notifications. On a trusted home network that's usually fine. To require a user name and password:
 
 1. In the web interface, go to **Logins** → **SMTP**, enter a user name and password and click **Add or change login**.
-2. **Restart MsgFlock** (`docker compose restart msgflock`). Turning authentication on or off needs a restart; changing logins later doesn't.
+2. Restart MsgFlock (`docker compose restart msgflock`). Turning authentication on or off needs a restart; changing logins later doesn't.
 3. On each device, turn on authentication and enter the login.
 
 Give each device its own login: recipients can then route by login (**Login is** under a recipient's conditions, see [Filters and templates](Filters-and-templates)).

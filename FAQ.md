@@ -10,7 +10,7 @@ Not as mail. Each email is turned into notifications. When the web interface is 
 Yes, by adding an email service (`mailto://` or `mailtos://`) as one of a recipient's URLs. You need an SMTP account (Gmail, Fastmail…) for that service. MsgFlock does not deliver email itself.
 
 ### Which notification services are supported?
-Everything [Apprise](https://github.com/caronc/apprise/wiki) supports, about 200 services: ntfy, Discord, Telegram, Pushover, Slack, Microsoft Teams, Matrix, Gotify, Signal, WhatsApp, Home Assistant, email, SMS providers, webhooks and many more. The **Add a service…** list in the web interface shows exactly what your installation supports.
+Everything [Apprise](https://github.com/caronc/apprise/wiki) supports, more than 100 services: ntfy, Discord, Telegram, Pushover, Slack, Microsoft Teams, Matrix, Gotify, Signal, WhatsApp, Home Assistant, email, SMS providers, webhooks and many more. The **Add a service…** list in the web interface shows exactly what your installation supports.
 
 ### Do I have to use the web interface?
 No. It's off unless you set `MSGFLOCK_WEB=1`. You can keep writing `msgflock.conf` by hand; it's reloaded automatically when you save it.
@@ -49,7 +49,7 @@ Yes. Add several URLs to the recipient; each notification goes to all of them. Y
 Yes, with [filters](Filters-and-templates) on the sender, the subject, the input (email or Apprise API) or the login or API token used.
 
 ### Why do I sometimes get a notification twice?
-When one of a recipient's services fails, MsgFlock tells the sending device to retry, so the services that worked receive it again. This makes sure nothing is lost. See [Troubleshooting](Troubleshooting#i-get-the-same-notification-twice).
+When one of a recipient's services fails, MsgFlock tells the sending device to retry, so the services that worked receive it again. That way nothing is lost. See [Troubleshooting](Troubleshooting#i-get-the-same-notification-twice).
 
 ### How do I back up my settings?
 Back up the `/config` folder (or volume); `msgflock.conf` holds everything. The `/data` folder holds the admin login and the web interface's own backups. **Download YAML** on the Overview page saves a copy too.

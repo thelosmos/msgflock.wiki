@@ -1,15 +1,15 @@
 # Filters and templates
 
-**Filters** (conditions) decide *which* recipient handles a message. **Templates** decide *what* the notification says.
+Filters (conditions) decide which recipient handles a message. Templates decide what the notification says.
 
 ## Filters: route by sender, subject, input or login
 
 Normally an address maps to one recipient. Filters let one address go different places depending on:
 
-- **who sent** the email (sender address),
-- **what the subject says**,
-- **how it arrived**: by email (SMTP) or through the [Apprise API](Apprise-API-input),
-- **which login or API token** was used to send it.
+- who sent the email (sender address),
+- what the subject says,
+- how it arrived: by email (SMTP) or through the [Apprise API](Apprise-API-input),
+- which login or API token was used to send it.
 
 Typical uses: all cameras send to `cameras@msgflock.local`, but the front door camera's motion alerts go to your phone while everything else goes to a quiet Discord channel. Or Home Assistant and your NAS both send to `alerts@`, and you want Home Assistant's messages (sent with its own token) somewhere else.
 
@@ -33,7 +33,7 @@ How matching works:
 
 ### What happens when a message doesn't match
 
-MsgFlock moves on to the **next recipient in the list whose address also fits**. If none is left, that message isn't forwarded (the log says `No configuration for … matches this message`, and an Apprise API request gets a 404).
+MsgFlock moves on to the next recipient in the list whose address also fits. If none is left, that message isn't forwarded (the log says `No configuration for … matches this message`, and an Apprise API request gets a 404).
 
 Because every recipient's address must be unique, the fallback uses a wildcard. The pattern looks like this:
 
@@ -125,7 +125,7 @@ Unknown variables are left as they are, and a literal dollar sign is written `$$
 
 ### Examples
 
-Just the subject as the title, without the sender:
+The subject alone as the title, without the sender:
 
 ```
 Title template:  $subject

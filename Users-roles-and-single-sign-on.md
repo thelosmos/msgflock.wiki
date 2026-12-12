@@ -50,13 +50,13 @@ Admins use the **Sign-in** page in the top bar. It has four sections: **Password
 
 ![Sign-in settings](images/signin.png)
 
-Every setting can also be set with an environment variable (listed [below](#all-settings)). A variable **wins** over the page, and the page shows a box "Set by environment variables" listing each one and its value. Secrets show only as "set". This is handy if you keep your setup in a Compose file.
+Every setting can also be set with an environment variable (listed [below](#all-settings)). A variable overrides the page, and the page shows a box "Set by environment variables" listing each one and its value. Secrets show only as "set". This is handy if you keep your setup in a Compose file.
 
 Before you start, it helps to give MsgFlock's web interface a proper HTTPS address, for example `https://msgflock.example.com`, behind a reverse proxy. See [HTTPS and reverse proxies](HTTPS-and-reverse-proxies). Most providers refuse redirect URLs with self-signed certificates or bare IP addresses.
 
 ## Groups to roles
 
-Single sign-on users get their role from their **groups** at your provider. On the Sign-in page, under **Groups to roles**, list group names for each role, separated by commas:
+Single sign-on users get their role from their groups at your provider. On the Sign-in page, under **Groups to roles**, list group names for each role, separated by commas:
 
 | Setting | Example | Variable |
 |---|---|---|
@@ -65,7 +65,7 @@ Single sign-on users get their role from their **groups** at your provider. On t
 | Viewer groups | `family` | `MSGFLOCK_WEB_VIEWER_GROUPS` |
 | Default role | No access | `MSGFLOCK_WEB_DEFAULT_ROLE` (`admin`, `editor`, `viewer`) |
 
-- Case doesn't matter. A user in several groups gets the **highest** role.
+- Case doesn't matter. A user in several groups gets the highest role.
 - The role is worked out again at every sign-in (and on every request with proxy headers), so changing someone's groups at the provider changes their role here.
 - Users are created automatically at their first sign-in.
 - In none of the groups? They get the default role, or a "no access" page if there is none.
@@ -155,7 +155,7 @@ Restart Authelia. Then in MsgFlock:
       MSGFLOCK_WEB_ADMIN_GROUPS: admins
 ```
 
-Groups come from Authelia's users file or LDAP. Authelia may put them only in the userinfo response rather than the ID token; MsgFlock fetches userinfo when the groups claim is missing, so that works.
+Groups come from Authelia's users file or LDAP. Authelia may put them only in the userinfo response rather than the ID token; MsgFlock fetches userinfo when the groups claim is missing.
 
 ### Other providers
 

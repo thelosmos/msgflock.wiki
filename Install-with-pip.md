@@ -1,8 +1,8 @@
 # Install with pip (without Docker)
 
-Use this if you want to run MsgFlock directly on a Linux machine (or macOS/Windows for testing). You need **Python 3.10 or newer** and **git**.
+Use this if you want to run MsgFlock directly on a Linux machine (or macOS/Windows for testing). You need Python 3.10 or newer and git.
 
-> **Important:** MsgFlock is not on PyPI yet, and `pip install mailrise` installs the original Mailrise, which has **no** web interface, Apprise API input or filters. Install MsgFlock from GitHub as shown below.
+> MsgFlock is not on PyPI yet, and `pip install mailrise` installs the original Mailrise, which has no web interface, Apprise API input or filters. Install MsgFlock from GitHub as shown below.
 
 ## Step 1: install
 

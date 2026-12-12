@@ -5,7 +5,7 @@ This is the recommended way to run MsgFlock. It takes about five minutes.
 ## What you need
 
 - A computer that stays on: a home server, a NAS, a Raspberry Pi 4 or 5 (64-bit OS), or a small VM. The image runs on `amd64` and `arm64`.
-- **Docker** with the **Compose** plugin. Check by running `docker compose version`. If that fails, install Docker by following [Docker's instructions](https://docs.docker.com/engine/install/) for your system.
+- Docker with the Compose plugin. Check by running `docker compose version`. If that fails, install Docker by following [Docker's instructions](https://docs.docker.com/engine/install/) for your system.
 - The server's IP address on your network, for example `192.168.1.20`. You will use it in the browser and on your devices.
 
 ## Step 1: create a folder
@@ -54,7 +54,7 @@ What each part means:
 | `ports` | Makes the three ports reachable from your network. The number on the left is the port on your server; change it if it's already in use. |
 | `volumes` | Keeps your settings when the container is updated or recreated. |
 
-> **Tip:** if you'd rather see the files on disk, replace the two volumes with folders, for example `./config:/config` and `./data:/data`, and run `mkdir config data && sudo chown 999:999 config data` first. MsgFlock runs as user 999 and must be able to write to both folders.
+> If you'd rather see the files on disk, replace the two volumes with folders, for example `./config:/config` and `./data:/data`. Docker creates them if they're missing, and MsgFlock gives them to its user (uid 999) when it starts. Add `PUID` and `PGID` under `environment` to have them owned by your own account instead.
 
 ## Step 3: start it
 

@@ -2,10 +2,10 @@
 
 MsgFlock started as a fork of [Mailrise](https://github.com/YoRyan/mailrise) by Ryan Young and was renamed MsgFlock in version 2.0. This page is for two kinds of readers:
 
-- you run the **original Mailrise** (`yoryan/mailrise`), or
-- you ran **this project before 2.0**, when it was still called Mailrise (`ghcr.io/thelosmos/mailrise`).
+- you run the original Mailrise (`yoryan/mailrise`), or
+- you ran this project before 2.0, when it was still called Mailrise (`ghcr.io/thelosmos/mailrise`).
 
-Either way the steps are the same. Your recipients, Apprise URLs, logins and templates stay as they are. Only the names below change, and the old names **stop working**, so go through the whole list.
+Either way the steps are the same. Your recipients, Apprise URLs, logins and templates stay as they are. Only the names below change, and the old names stop working, so go through the whole list.
 
 ## What gets renamed
 
@@ -19,7 +19,7 @@ Either way the steps are the same. Your recipients, Apprise URLs, logins and tem
 | `import mailrise.router` in an `import_code` file | `import msgflock.router` |
 | Compose service and container `mailrise` | `msgflock` (any name works) |
 
-One thing does **not** need changing: devices that send to `name@mailrise.xyz` keep working. MsgFlock's own default is now `name@msgflock.local`, and both reach the same recipient.
+One thing doesn't need changing: devices that send to `name@mailrise.xyz` keep working. MsgFlock's own default is now `name@msgflock.local`, and both reach the same recipient.
 
 If you miss something, MsgFlock tells you. A `mailrise:` section stops it from starting with a message that says to rename it, and every `MAILRISE_...` variable shows up in the log as `Ignoring MAILRISE_WEB: since the rename to MsgFlock it is called MSGFLOCK_WEB`.
 
@@ -63,7 +63,7 @@ If you miss something, MsgFlock tells you. A `mailrise:` section stops it from s
          - ./data:/data
    ```
 
-   Rename **every** `MAILRISE_` variable you set to `MSGFLOCK_`, including sign-in ones such as `MAILRISE_WEB_OIDC_CLIENT_SECRET`.
+   Rename every `MAILRISE_` variable you set to `MSGFLOCK_`, including sign-in ones such as `MAILRISE_WEB_OIDC_CLIENT_SECRET`.
 
 5. `docker compose up -d`, then check `docker compose logs msgflock` for "Ignoring MAILRISE_" lines.
 
@@ -83,7 +83,7 @@ services:
       - "8025:8025"
 ```
 
-To also get the web interface, follow [Install with Docker Compose](Install-with-Docker-Compose) and put your file in the config folder as `msgflock.conf`. The first save from the forms rewrites the file **without comments**; use the **YAML** page if you want to keep them. Every save keeps a backup on the **Backups** page.
+To also get the web interface, follow [Install with Docker Compose](Install-with-Docker-Compose) and put your file in the config folder as `msgflock.conf`. The first save from the forms rewrites the file without comments; use the **YAML** page if you want to keep them. Every save keeps a backup on the **Backups** page.
 
 ## pip
 
@@ -96,15 +96,15 @@ Then rename your config file, change `mailrise` to `msgflock` in your systemd un
 
 ## Also check
 
-- **Custom routers** (`import_code`): change `mailrise.` imports to `msgflock.`. The router API itself is unchanged. If your router uses Apprise directly, check it against Apprise 2.x.
-- **Single sign-on**: group names you chose yourself (such as `mailrise-admins`) keep working as long as the **Sign-in** page or the `MSGFLOCK_WEB_*_GROUPS` variables still name them.
-- **Python version**: 3.10 or newer.
+- Custom routers (`import_code`): change `mailrise.` imports to `msgflock.`. The router API itself is unchanged. If your router uses Apprise directly, check it against Apprise 2.x.
+- Single sign-on: group names you chose yourself (such as `mailrise-admins`) keep working as long as the **Sign-in** page or the `MSGFLOCK_WEB_*_GROUPS` variables still name them.
+- Python: 3.10 or newer.
 
-## Coming from the original Mailrise: what you gain
+## What's different from the original Mailrise
 
 | | Original Mailrise | MsgFlock |
 |---|---|---|
-| Config file | edited by hand | by hand **or** with the web interface |
+| Config file | edited by hand | by hand or with the web interface |
 | Applying changes | restart the container | automatic reload |
 | Inputs | SMTP | SMTP and, optionally, the Apprise API |
 | Routing | by address | by address, sender, subject, input and login |

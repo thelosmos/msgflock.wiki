@@ -11,13 +11,13 @@ Open `https://<server-ip>:8443`. The first page asks for the setup token and the
 - **Setup token**: paste the token from the log (`docker compose logs msgflock`). It proves you have access to the server.
 - **User name** and **Password**: choose them. The password needs at least 10 characters.
 
-Click **Create account**. You're now signed in as the first **admin**. You can add more people later, with their own roles or through single sign-on: see [Users, roles and single sign-on](Users-roles-and-single-sign-on).
+Click **Create account**. You're now signed in as the first admin. You can add more people later, with their own roles or through single sign-on: see [Users, roles and single sign-on](Users-roles-and-single-sign-on).
 
 > Lost the token? Run `docker compose logs msgflock` again. A new one is printed each time MsgFlock starts without an account.
 
 ## Step 2: pick a notification service
 
-You need somewhere for notifications to go. If you don't have a favorite yet, **ntfy** is the easiest to try: install the free [ntfy app](https://ntfy.sh/) on your phone, tap **+**, and subscribe to a topic with a long, hard-to-guess name such as `home-alerts-7f3k9q`. (Anyone who knows a topic name on the public ntfy.sh server can read it.)
+You need somewhere for notifications to go. If you don't have a favorite yet, ntfy is the easiest to try: install the free [ntfy app](https://ntfy.sh/) on your phone, tap **+**, and subscribe to a topic with a long, hard-to-guess name such as `home-alerts-7f3k9q`. (Anyone who knows a topic name on the public ntfy.sh server can read it.)
 
 Discord, Telegram, Pushover, Slack, Gotify, Home Assistant and many more work just as well. See [Recipients and notification services](Recipients-and-notification-services) for tips on the popular ones.
 

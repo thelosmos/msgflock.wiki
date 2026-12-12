@@ -39,7 +39,7 @@ Work through these in order. The first one that fails tells you where to look.
 
 **Sign-in does nothing behind a reverse proxy.** With `MSGFLOCK_WEB_TLS: "off"`, you must use the proxy's `https://` address, and set `MSGFLOCK_WEB_FORWARDED_ALLOW_IPS`. See [HTTPS and reverse proxies](HTTPS-and-reverse-proxies#option-3-behind-a-reverse-proxy).
 
-**"Permission denied" when saving, or MsgFlock can't write `/data`.** The container runs as uid 999. Make the folders you mounted writable: `sudo chown -R 999:999 ./config ./data`.
+**"Permission denied" when saving, or MsgFlock can't write `/data` (`setup-token.tmp`, `activity.sqlite3`).** Images from 12 December 2026 on fix the folder ownership themselves when the container starts as root (the default), so pull the latest image first. If you start the container with a `user:` / `--user` setting, it can't change ownership: make the mounted folders writable by that user, for example `sudo chown -R 999:999 ./config ./data`.
 
 **My change didn't take effect.** Some settings need a restart; the page says so after saving. See [what needs a restart](Configuration-reference#what-needs-a-restart).
 
@@ -90,7 +90,7 @@ Read the last lines of the log. Common causes:
 
 | Log says | Fix |
 |---|---|
-| `Cannot read configuration file /etc/msgflock.conf` | The config path is wrong or not mounted. With the web interface, use a `/config` folder and the command `/config/msgflock.conf`. |
+| `Cannot read configuration file /etc/msgflock.conf` | The config path is wrong or not mounted. Put `msgflock.conf` in a folder mounted at `/config`. Images built before 2026-12-12 also need the command `/config/msgflock.conf`; without it they read `/etc/msgflock.conf`. |
 | `No usable configuration at … yet` | Normal on first start with the web interface: add a recipient. Without the web interface, write a valid file. |
 | `YAML root node is not a mapping` / a YAML parser error | Indentation or quoting problem in the file. Check the line it mentions; use spaces, not tabs; quote patterns like `"*@*"`. |
 | `No Apprise targets are configured` | `configs` is empty. Add at least one recipient. |

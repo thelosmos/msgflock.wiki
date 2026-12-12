@@ -7,7 +7,7 @@ Cameras and video recorders (NVRs) almost all support "email on motion", often w
 In the web interface, **Recipients** → **Add a recipient**:
 
 - **Address**: `cameras`
-- **Apprise URLs**: a service that supports attachments, so snapshots come through. Good choices: **ntfy**, **Telegram**, **Discord**, **Pushover**. (The service list shows "attachments" for these.)
+- **Apprise URLs**: a service that supports attachments, so snapshots come through. Good choices are ntfy, Telegram, Discord and Pushover. (The service list shows "attachments" for these.)
 - **Title template** (optional): `$subject` (cameras often use odd sender names, so dropping `($from)` keeps it short).
 
 Save, then click **Send test notification**.
@@ -54,7 +54,7 @@ Send motion at the front door to your phone, and everything else to a quiet Disc
 | 1 | `cameras` | sender `frontdoor@cameras.lan`, subject `*motion*` | ntfy (phone) |
 | 2 | `cameras*` | none | Discord |
 
-Every camera keeps sending to `cameras@msgflock.local`. If each camera signs in with its own [SMTP login](Send-email-to-MsgFlock#require-a-login), you can use **Login is** instead of the sender address. You can also simply give each camera its own address, such as `frontdoor@msgflock.local` and `garage@msgflock.local`, with one recipient each.
+Every camera keeps sending to `cameras@msgflock.local`. If each camera signs in with its own [SMTP login](Send-email-to-MsgFlock#require-a-login), you can use **Login is** instead of the sender address. You can also give each camera its own address, such as `frontdoor@msgflock.local` and `garage@msgflock.local`, with one recipient each.
 
 ```yaml
 configs:

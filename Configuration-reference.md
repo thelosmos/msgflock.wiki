@@ -174,7 +174,7 @@ msgflock [--web] [--no-reload] [--reload-interval SECONDS] [-v | -vv] CONFIG
 
 | Option | Meaning |
 |---|---|
-| `CONFIG` | Path to the config file (`-` reads standard input). In Docker this is the container's command, e.g. `/config/msgflock.conf`; the image's default is `/etc/msgflock.conf`. |
+| `CONFIG` | Path to the config file (`-` reads standard input). In Docker this is the container's command, e.g. `/config/msgflock.conf`; the image's default is `/config/msgflock.conf` (it falls back to a single file mounted at `/etc/msgflock.conf`). |
 | `--web` | Serve the web interface. |
 | `--no-reload` | Don't watch the config file. |
 | `--reload-interval` | Seconds between checks (default 2). |

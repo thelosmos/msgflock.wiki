@@ -3,7 +3,7 @@
 
 # MsgFlock documentation
 
-Welcome! MsgFlock is a self-hosted notification gateway. Your cameras, NAS, router, servers, scripts and Home Assistant send it an ordinary **email** (SMTP) or an **Apprise API** request over HTTP. MsgFlock picks a recipient by the address and, if you like, by the sender, subject, input or login, then delivers the message as a notification to Discord, Telegram, ntfy, Pushover, Slack, Matrix, Home Assistant or any other of the roughly 200 services [Apprise](https://github.com/caronc/apprise) supports. It runs in one container, with a web interface (users, roles and single sign-on, guided service forms, a routing tester, dark mode) so you never have to edit YAML by hand.
+MsgFlock is a self-hosted notification gateway. Your cameras, NAS, router, servers, scripts and Home Assistant send it an ordinary email (SMTP) or an Apprise API request over HTTP. MsgFlock picks a recipient by the address and, if you like, by the sender, subject, input or login, then delivers the message as a notification to Discord, Telegram, ntfy, Pushover, Slack, Matrix, Home Assistant or any other of the 100+ services [Apprise](https://github.com/caronc/apprise) supports. It runs in one container, with a web interface (users, roles and single sign-on, guided service forms, a routing tester, dark mode) so you don't have to edit YAML by hand.
 
 This wiki covers [thelosmos/msgflock](https://github.com/thelosmos/msgflock). MsgFlock is built on [Mailrise](https://github.com/YoRyan/mailrise) by Ryan Young, which it started as a fork of. Coming from Mailrise? See [Coming from Mailrise](Coming-from-Mailrise) for the few renames.
 
@@ -50,9 +50,9 @@ After that, pick what you need from the list below.
 
 | Word | Meaning |
 |---|---|
-| **Recipient** | An email address that MsgFlock knows, such as `alerts@msgflock.local`. Each recipient sends its notifications to one or more services. |
-| **Apprise URL** | A one-line description of where a notification goes, such as `discord://webhook_id/webhook_token`. The web interface builds these for you. |
-| **SMTP** | The protocol devices use to send email. MsgFlock's SMTP input listens on port **8025**. |
-| **Apprise API** | An HTTP way of sending notifications. MsgFlock's Apprise API input listens on port **8000**. |
-| **Web interface** | The admin pages, at `https://your-server:8443`. |
-| **Config file** | `msgflock.conf`, a YAML file holding everything above. The web interface edits it for you. |
+| Recipient | An email address that MsgFlock knows, such as `alerts@msgflock.local`. Each recipient sends its notifications to one or more services. |
+| Apprise URL | A one-line description of where a notification goes, such as `discord://webhook_id/webhook_token`. The web interface builds these for you. |
+| SMTP | The protocol devices use to send email. MsgFlock's SMTP input listens on port **8025**. |
+| Apprise API | An HTTP way of sending notifications. MsgFlock's Apprise API input listens on port **8000**. |
+| Web interface | The admin pages, at `https://your-server:8443`. |
+| Config file | `msgflock.conf`, a YAML file holding everything above. The web interface edits it for you. |

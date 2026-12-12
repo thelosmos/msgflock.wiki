@@ -12,9 +12,9 @@ MsgFlock has up to three ports, and each handles encryption differently:
 
 On first start, MsgFlock creates its own certificate in the data folder so the login page is encrypted from day one. Browsers don't trust self-made certificates, so they warn once. The connection is still encrypted. You have three ways to get rid of the warning:
 
-1. **Accept it** in your browser. Fine for a home network.
-2. **Give MsgFlock a real certificate** (below).
-3. **Put a reverse proxy in front** that gets a Let's Encrypt certificate automatically (below). This is the most common choice if you already run one.
+1. Accept it in your browser. Fine for a home network.
+2. Give MsgFlock a real certificate (below).
+3. Put a reverse proxy in front that gets a Let's Encrypt certificate automatically (below). This is the most common choice if you already run one.
 
 ## Option 2: use your own certificate
 
@@ -40,8 +40,8 @@ The files must be readable by uid 999. Restart MsgFlock after renewing them.
 
 A reverse proxy (Caddy, Nginx Proxy Manager, Traefik, SWAG…) receives HTTPS on port 443 with a trusted certificate and forwards to MsgFlock. There are two ways to connect it:
 
-- **Proxy to `https://msgflock:8443`** and tell the proxy not to verify MsgFlock's self-signed certificate. Nothing changes in MsgFlock.
-- **Turn MsgFlock's own TLS off** and proxy to plain HTTP. Simpler for most proxies:
+- Proxy to `https://msgflock:8443` and tell the proxy not to verify MsgFlock's self-signed certificate. Nothing changes in MsgFlock.
+- Turn MsgFlock's own TLS off and proxy to plain HTTP. Simpler for most proxies:
 
 ```yaml
     environment:
@@ -62,7 +62,7 @@ What these do:
 | `MSGFLOCK_WEB_PORT: "8080"` | Plain HTTP on a different port, to avoid confusion. |
 | `MSGFLOCK_WEB_FORWARDED_ALLOW_IPS: "*"` | Trust the proxy's `X-Forwarded-*` headers, so MsgFlock knows the original request was HTTPS and sees real client IPs (used for the login lockout). Use the proxy's IP instead of `*` if you can. |
 
-**Important:** with TLS off, the web interface only works **through** the HTTPS proxy. Login cookies are marked Secure, so signing in over plain `http://server:8080` fails. And don't publish port 8080 to your network, or the admin pages would be reachable without encryption.
+With TLS off, the web interface only works through the HTTPS proxy. Login cookies are marked Secure, so signing in over plain `http://server:8080` fails. And don't publish port 8080 to your network, or the admin pages would be reachable without encryption.
 
 Put MsgFlock and the proxy on the same Docker network so the proxy can reach it by the name `msgflock`.
 
@@ -144,4 +144,4 @@ Devices then connect to `mail.example.com`, port 465, with SSL/TLS (TLS on conne
 
 ## Should I expose MsgFlock to the internet?
 
-Generally **no**. MsgFlock is built for your local network. If devices outside your network need to send, prefer a VPN (WireGuard, Tailscale). If you must expose a port, require [SMTP logins](Send-email-to-MsgFlock#require-a-login) and TLS, protect the API with a token, and never expose the web interface without a proxy and a strong password.
+Generally, no. MsgFlock is built for your local network. If devices outside your network need to send, prefer a VPN (WireGuard, Tailscale). If you must expose a port, require [SMTP logins](Send-email-to-MsgFlock#require-a-login) and TLS, protect the API with a token, and never expose the web interface without a proxy and a strong password.

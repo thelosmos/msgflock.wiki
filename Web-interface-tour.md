@@ -2,10 +2,9 @@
 
 The web interface is at `https://<server>:8443` when `MSGFLOCK_WEB=1` is set. Every page is listed in the bar at the top.
 
-Every page also has the **Auto / Light / Dark** theme switch at the top right (see [Light and dark mode](#light-and-dark-mode)). Two things are true on every page:
+Every page also has the **Auto / Light / Dark** theme switch at the top right (see [Light and dark mode](#light-and-dark-mode)).
 
-- **Every save is checked first.** MsgFlock runs the new configuration through its own loader and through Apprise. If anything is wrong, you see why and nothing is saved, so a typo can't take MsgFlock down.
-- **Changes apply straight away.** MsgFlock watches its config file and reloads it. A few listener settings need a restart, and the page tells you when (see [what needs a restart](Configuration-reference#what-needs-a-restart)).
+MsgFlock checks every save before writing it: the new configuration goes through MsgFlock's own loader and through Apprise, and if anything is wrong you see why and nothing is saved. A typo can't take MsgFlock down that way. Saved changes apply straight away because MsgFlock watches its config file and reloads it. A few listener settings need a restart, and the page tells you when (see [what needs a restart](Configuration-reference#what-needs-a-restart)).
 
 ## Overview
 
@@ -20,7 +19,7 @@ Every page also has the **Auto / Light / Dark** theme switch at the top right (s
 
 ![Recipients](images/recipients.png)
 
-The list of addresses MsgFlock accepts, with any conditions shown under each address. Order matters: MsgFlock uses the **first** recipient whose address fits and whose conditions match, so put specific entries above wildcards. Use the ↑ and ↓ buttons to reorder.
+The list of addresses MsgFlock accepts, with any conditions shown under each address. Order matters: MsgFlock uses the first recipient whose address fits and whose conditions match, so put specific entries above wildcards. Use the ↑ and ↓ buttons to reorder.
 
 The **Used** column counts how many messages each recipient took, when it last took one and how many had a failed service. Click the count to see those messages on the [Messages](#messages) page. Under the list, **Messages no recipient took** counts addresses that fit no recipient, addresses whose recipients' conditions all failed, and invalid addresses. Counters keep counting across restarts until an editor or admin clicks **Reset** (one counter) or **Reset all counters**. A counter belongs to the recipient's name, so renaming a recipient starts a new count.
 
@@ -48,7 +47,7 @@ Click a recipient to edit it:
 
 ![Choosing a service](images/service-picker.png)
 
-Search by name or URL prefix. The list comes from your installed Apprise, so every service it supports is there (about 200). Each service has a **Setup guide** link to Apprise's page for it, which explains where to find tokens and IDs.
+Search by name or URL prefix. The list comes from your installed Apprise, so every service it supports is there (more than 100). Each service has a **Setup guide** link to Apprise's page for it, which explains where to find tokens and IDs.
 
 ![Service form](images/service-form.png)
 

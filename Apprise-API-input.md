@@ -1,13 +1,13 @@
 # Apprise API input (sending over HTTP)
 
-Besides email, MsgFlock can accept notifications over HTTP, speaking the same language as an [Apprise API](https://github.com/caronc/apprise-api) server. Anything that can notify an Apprise API server can send to MsgFlock: Home Assistant's Apprise integration, other apps that take an Apprise URL, or a one-line `curl` in a script.
+Besides email, MsgFlock can accept notifications over HTTP, in the same format as an [Apprise API](https://github.com/caronc/apprise-api) server. Anything that can notify an Apprise API server can send to MsgFlock: Home Assistant's Apprise integration, other apps that take an Apprise URL, or a one-line `curl` in a script.
 
 Requests go to the same recipients as email, so you set up services once and use them from both.
 
 ## Turn it on
 
 1. In the web interface, open **Inputs** and switch **Apprise API (HTTP)** on. Keep port `8000` unless it's taken.
-2. Click **Save**, then **restart MsgFlock** (`docker compose restart msgflock`).
+2. Click **Save**, then restart MsgFlock (`docker compose restart msgflock`).
 3. Make sure port 8000 is published in your Compose file (`- "8000:8000"`; the example file already has it).
 4. Open **Logins** → **Apprise API** and add a login or **Generate a token**. Without either, anyone who can reach port 8000 can send notifications.
 
@@ -78,16 +78,16 @@ Answers:
 
 Each request is treated exactly like an email to `<recipient>@msgflock.local`:
 
-- the **title** is the subject,
+- the title is the subject,
 - the sender is `apprise-api@msgflock.local` (useful in sender [filters](Filters-and-templates)),
-- the **type** works like the `.failure` suffix on an email address,
-- recipient **templates** apply.
+- the type works like the `.failure` suffix on an email address,
+- recipient templates apply.
 
 Only recipients you configured can be reached. Unlike a real Apprise API server, MsgFlock doesn't accept Apprise URLs inside requests, so nobody can use it to send to arbitrary services.
 
 ## Logins and named tokens
 
-Each API login has a user name, and each token has a **name** (for example `homeassistant`, `backup-script`). MsgFlock logs which login or token sent a request, and recipients can use it as a condition: tick only **Apprise API** under **Arrives through** and put the name under **Login is** to give one app's messages a destination of their own. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
+Each API login has a user name, and each token has a name (for example `homeassistant`, `backup-script`). MsgFlock logs which login or token sent a request, and recipients can use it as a condition: tick only **Apprise API** under **Arrives through** and put the name under **Login is** to give one app's messages a destination of their own. See [Filters and templates](Filters-and-templates#example-one-address-different-services-per-sender-app).
 
 ## Tags
 
@@ -95,7 +95,7 @@ Give URLs a tag on the recipient page (the **Tags** column), then send with `"ta
 
 ## HTTPS
 
-The API serves plain HTTP unless you give it a certificate under **Inputs** (certificate and key file paths inside the container). Alternatively put it behind a reverse proxy, see [HTTPS and reverse proxies](HTTPS-and-reverse-proxies). Over plain HTTP, logins and tokens cross your network unencrypted.
+The API serves plain HTTP unless you give it a certificate under **Inputs** (certificate and key file paths inside the container). Or put it behind a reverse proxy, see [HTTPS and reverse proxies](HTTPS-and-reverse-proxies). Over plain HTTP, logins and tokens cross your network unencrypted.
 
 ## YAML
 
